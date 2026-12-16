@@ -99,7 +99,7 @@ Kubernetes를 중심으로 서비스가 배포되고 운영되는 과정을 다�
 
 <p align="center">
   <a href="https://solved.ac/profile/goodsosbva">
-    <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=BAEKJOON_ID" alt="Baekjoon solved.ac profile">
+    <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=goodsosbva" alt="Baekjoon solved.ac profile">
   </a>
 </p>
 

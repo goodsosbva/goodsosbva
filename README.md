@@ -1,7 +1,7 @@
 # Kwon Hyeonseong (권현성)
 
-**Kubernetes & DevOps Engineer (CKA)**  
-프론트엔드 실무에서 출발해, 애플리케이션이 올라가는 **폐쇄망 Kubernetes·GitOps·컨테이너 운영** 영역으로 확장하고 있습니다.  
+**Kubernetes & DevOps Engineer**  
+프론트엔드 실무에서 출발해, 애플리케이션이 올라가는 **Kubernetes·GitOps·컨테이너 운영** 영역으로 확장하고 있습니다.  
 화면부터 컨테이너 런타임·배포 파이프라인까지 이어지는 구간에서 **장애 원인을 끝까지 추적하고 재현 가능한 문서와 자동화로 남기는 일**에 집중합니다.
 
 - **Certification**: CKA (Certified Kubernetes Administrator, 2026.01)

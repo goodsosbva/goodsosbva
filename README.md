@@ -1,116 +1,30 @@
-<h3 align="center">HELLO, WORLD!</h3>
+# Kwon Hyeonseong (권현성)
 
-<h1 align="center">권현성</h1>
+**Kubernetes & DevOps Engineer (CKA)**  
+프론트엔드 실무에서 출발해, 애플리케이션이 올라가는 **폐쇄망 Kubernetes·GitOps·컨테이너 운영** 영역으로 확장하고 있습니다.  
+화면부터 컨테이너 런타임·배포 파이프라인까지 이어지는 구간에서 **장애 원인을 끝까지 추적하고 재현 가능한 문서와 자동화로 남기는 일**에 집중합니다.
 
-<p align="center">
-  <strong>Infrastructure & DevOps Engineer</strong><br>
-  Kubernetes 운영에서 발생한 문제를 원인 분석과 운영 개선으로 연결합니다.
-</p>
+- **Certification**: CKA (Certified Kubernetes Administrator, 2026.01)
+- **Contact**: goodsosbva@naver.com
 
-<p align="center">
-  <a href="http://goodsosbva1.dothome.co.kr">
-    <img src="https://img.shields.io/badge/Portfolio-14233B?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio">
-  </a>
-  <a href="https://goodsosbva.tistory.com/">
-    <img src="https://img.shields.io/badge/Tech%20Blog-000000?style=for-the-badge&logo=tistory&logoColor=white" alt="Tech Blog">
-  </a>
-  <a href="https://github.com/goodsosbva">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-  </a>
-</p>
+## Operations & Troubleshooting Cases
 
----
+| 사례 | 문제 상황 | 원인 추적 및 조치 | 검증 및 개선 방향 |
+| :--- | :--- | :--- | :--- |
+| **폐쇄망 K8s 이미지 패치** | 외부망 차단 환경에서 `pipeline-api`, `react-app` 신규 이미지 반영 필요 | SFTP 반입 → `nerdctl` 로드·원본 태그 확인 → Nexus Push(`:50000`) / Pod Pull(`:55000`) 경로 분리 → `kubectl set image` 롤링 업데이트 | 변경 전 YAML 백업 및 `rollout status`·로그 검증 완료 → GitOps Drift 방지를 위해 digest 고정·선언적 배포로 고도화 중 |
+| **GitOps 배포 복구** | Argo CD 동기화 중단 및 신규 Pod `ImagePullBackOff (401)` 발생 | Argo CD–GitLab 저장소 인증 갱신 → `imagePullSecrets` 미사용 확인 후 워커 노드 `/etc/containerd/config.toml` Harbor 인증 갱신·재시작 | `dev`/`stg` 신규 Pod Pull·배포 정상화 → 평문·노드 재시작 리스크 해소를 위한 `imagePullSecrets` 기반 개선안 정리 중 |
+| **보안 패치 대응 설계** | 운영 제약 환경 내 보안 패치 반영 필요 | *(실제 3번 사례 핵심 조치 1줄 입력)* | *(영향 범위 점검 및 검증 결과 1줄 입력)* |
 
-## 👋 About Me
+## Core Stack
 
-프론트엔드 개발 경험을 바탕으로 현재 인프라와 DevOps 업무를 맡고 있습니다.
+| 영역 | 기술 스택 |
+| :--- | :--- |
+| **Container & K8s** | `Kubernetes` · `Docker` · `containerd` · `nerdctl` |
+| **GitOps & Registry** | `Argo CD` · `GitLab` · `GitHub Actions` · `Harbor` · `Nexus` |
+| **OS & Operations** | `Linux` · `Shell` · `SFTP` · `Network & Pod Troubleshooting` |
+| **Scripting & App** | `Python` · `FastAPI` · `TypeScript` · `React / Next.js` · `Node.js` |
 
-Kubernetes를 중심으로 서비스가 배포되고 운영되는 과정을 다룹니다. 문제가 생기면 실행 환경과 애플리케이션 흐름을 함께 확인하고, 원인과 조치 과정을 다음 운영에 반영합니다.
+## Certifications
 
-> 배포를 마치는 것에서 끝내지 않고, 운영에서 확인한 문제를 개선으로 이어갑니다.
-
----
-
-## 🧭 Experience Snapshot
-
-| 분야 | 경험 |
-| --- | --- |
-| **Infrastructure & DevOps** | Kubernetes 중심의 인프라와 서비스 운영 |
-| **Frontend Development** | 애플리케이션 구조와 빌드 흐름을 이해하는 개발 경험 |
-| **관심 영역** | Kubernetes, 배포 자동화, 관측 가능성, 장애 분석 |
-
----
-
-## 🛠 Tech Stack
-
-### Kubernetes & Container
-
-<p>
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white" alt="Kubernetes">
-  <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white" alt="Helm">
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
-</p>
-
-### Cloud & Infrastructure as Code
-
-<p>
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white" alt="AWS">
-  <img src="https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white" alt="Terraform">
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
-</p>
-
-### Delivery & Operations
-
-<p>
-  <img src="https://img.shields.io/badge/GitOps-F05032?style=flat-square&logo=git&logoColor=white" alt="GitOps">
-  <img src="https://img.shields.io/badge/CI%2FCD-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="CI/CD">
-  <img src="https://img.shields.io/badge/Monitoring- E6522C?style=flat-square&logo=prometheus&logoColor=white" alt="Monitoring">
-</p>
-
----
-
-## 🚀 Projects & Operations
-
-| 프로젝트 | 다룬 문제와 접근 |
-| --- | --- |
-| **Kubernetes & Helm 협업** | 기존 차트와 `values.yaml`을 읽고 변경 사항을 반영한 뒤 렌더링, 배포, 롤백을 확인합니다. |
-| **AWS & Terraform** | 작은 서비스의 인프라를 코드로 생성하고 변경 및 철거하는 흐름을 정리합니다. |
-| **Linux & Network Troubleshooting** | DNS, TCP, TLS, 프로세스 순서로 접속 장애 원인을 추적합니다. |
-| **Automation & Monitoring** | 반복 점검, 알림, 장애 대응 절차를 연결합니다. |
-| **CI/CD Deployment Safety** | 테스트 실패 시 배포를 중단하고 배포 확인과 롤백 절차를 점검합니다. |
-
-각 사례의 배경과 판단 과정은 [인프라 포트폴리오](http://goodsosbva1.dothome.co.kr)에서 확인할 수 있습니다.
-
----
-
-## 📚 Certifications
-
-| 자격증 | 취득 |
-| --- | --- |
-| Certified Kubernetes Administrator (CKA) | 2026.01 |
-| 데이터분석 준전문가 (ADsP) | 2026.11 |
-| SQL 개발자 (SQLD) | 2025.04 |
-| 리눅스마스터 2급 | 2023.06 |
-| 정보처리기사 | 2021.08 |
-
----
-
-## 🌙 Algorithm
-
-<p align="center">
-  <a href="https://solved.ac/profile/goodsosbva">
-    <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=goodsosbva" alt="Baekjoon solved.ac profile">
-  </a>
-</p>
-
----
-
-## 📝 Study Log
-
-Kubernetes, Helm, Terraform, Linux 네트워크, 운영 자동화 학습 내용을 [기술 블로그](https://goodsosbva.tistory.com/)에 기록하고 있습니다.
-
----
-
-<p align="center">
-  <sub>Infrastructure · DevOps · Kubernetes</sub>
-</p>
+- **CKA (Certified Kubernetes Administrator)** — The Linux Foundation (2026.01)
+- **SQLD** (2025.04) · **리눅스마스터 2급** (2023.06) · **정보처리기사** (2021.08)

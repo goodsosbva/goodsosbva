@@ -1,0 +1,52 @@
+<svg width="1200" height="305" viewBox="0 0 1200 305" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="305" rx="16" fill="#0B1120"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="303.5" rx="15.25" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="32" y="38" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">OPERATIONS &amp; TROUBLESHOOTING DASHBOARD</text>
+  <text x="1168" y="38" text-anchor="end" fill="#64748B" font-family="ui-monospace, monospace" font-size="12">3 PRODUCTION CASES · VERIFIED</text>
+  <line x1="32" y1="52" x2="1168" y2="52" stroke="#1E293B" stroke-width="1"/>
+  <g transform="translate(32, 68)">
+    <rect width="364" height="212" rx="12" fill="#111827" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="16" y="0" width="332" height="3" rx="1.5" fill="#38BDF8"/>
+    <text x="20" y="30" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CASE 01 · AIR-GAPPED DEPLOY</text>
+    <rect x="276" y="14" width="70" height="22" rx="11" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+    <text x="311" y="29" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">VERIFIED</text>
+    <text x="20" y="60" fill="#F8FAFC" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="17" font-weight="700">폐쇄망 Kubernetes 이미지 패치</text>
+    <text x="20" y="88" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• SFTP tar 반입 → nerdctl 로드·원본 태그 확인</text>
+    <text x="20" y="110" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• Nexus Push(:50000) / Pod Pull(:55000) 분리</text>
+    <text x="20" y="132" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• 변경 전 YAML 백업 후 롤링 업데이트·로그 검증</text>
+    <rect x="20" y="160" width="66" height="26" rx="6" fill="#1E293B"/><text x="53" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">nerdctl</text>
+    <rect x="94" y="160" width="58" height="26" rx="6" fill="#1E293B"/><text x="123" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">Nexus</text>
+    <rect x="160" y="160" width="66" height="26" rx="6" fill="#1E293B"/><text x="193" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">kubectl</text>
+    <rect x="234" y="160" width="52" height="26" rx="6" fill="#1E293B"/><text x="260" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">SFTP</text>
+  </g>
+  <g transform="translate(418, 68)">
+    <rect width="364" height="212" rx="12" fill="#111827" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="16" y="0" width="332" height="3" rx="1.5" fill="#818CF8"/>
+    <text x="20" y="30" fill="#A5B4FC" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CASE 02 · INCIDENT RECOVERY</text>
+    <rect x="274" y="14" width="72" height="22" rx="11" fill="#1E1B4B" stroke="#818CF8" stroke-width="1"/>
+    <text x="310" y="29" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, monospace" font-size="10" font-weight="700">RESOLVED</text>
+    <text x="20" y="60" fill="#F8FAFC" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="17" font-weight="700">GitOps 배포 및 Harbor 401 복구</text>
+    <text x="20" y="88" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• GitLab 비밀번호 미갱신 → Argo CD 인증 복구</text>
+    <text x="20" y="110" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• Pod ImagePullBackOff(401) 워커 노드 원인 특정</text>
+    <text x="20" y="132" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• containerd config.toml 갱신·재시작, dev/stg 정상화</text>
+    <rect x="20" y="160" width="68" height="26" rx="6" fill="#1E293B"/><text x="54" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">Argo CD</text>
+    <rect x="96" y="160" width="62" height="26" rx="6" fill="#1E293B"/><text x="127" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">GitLab</text>
+    <rect x="166" y="160" width="84" height="26" rx="6" fill="#1E293B"/><text x="208" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">containerd</text>
+    <rect x="258" y="160" width="62" height="26" rx="6" fill="#1E293B"/><text x="289" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">Harbor</text>
+  </g>
+  <g transform="translate(804, 68)">
+    <rect width="364" height="212" rx="12" fill="#111827" stroke="#1E293B" stroke-width="1.2"/>
+    <rect x="16" y="0" width="332" height="3" rx="1.5" fill="#F59E0B"/>
+    <text x="20" y="30" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CASE 03 · SECURITY ARCHITECTURE</text>
+    <rect x="274" y="14" width="72" height="22" rx="11" fill="#451A03" stroke="#F59E0B" stroke-width="1"/>
+    <text x="310" y="29" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="10" font-weight="700">DESIGNED</text>
+    <text x="20" y="60" fill="#F8FAFC" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="17" font-weight="700">보안 패치 대응 변경안 설계</text>
+    <text x="20" y="88" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• Java·NGINX 점검 대상을 3개 실행 단위로 분리</text>
+    <text x="20" y="110" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• Jenkins/SonarQube(Helm JVM) · Java(Jib) 분류</text>
+    <text x="20" y="132" fill="#94A3B8" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="12.5">• React(Node 빌드 / NGINX 서빙) 및 검증 절차 수립</text>
+    <rect x="20" y="160" width="54" height="26" rx="6" fill="#1E293B"/><text x="47" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">Helm</text>
+    <rect x="82" y="160" width="68" height="26" rx="6" fill="#1E293B"/><text x="116" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">Jenkins</text>
+    <rect x="158" y="160" width="44" height="26" rx="6" fill="#1E293B"/><text x="180" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">Jib</text>
+    <rect x="210" y="160" width="60" height="26" rx="6" fill="#1E293B"/><text x="240" y="177" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="11">NGINX</text>
+  </g>
+</svg>

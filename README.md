@@ -1,81 +1,44 @@
 <div align="center">
-
-# 👋 Kwon Hyeonseong (권현성)
-
-### **Kubernetes & DevOps Engineer (CKA)**
-*Building reliable infrastructure behind the screen — Beyond Frontend*
-
-`Kubernetes` · `GitOps (Argo CD)` · `Air-gapped Ops` · `containerd / nerdctl` · `Linux` · `Python`
-
-**CKA Certified (2026.01)** &nbsp;|&nbsp; **Email**: goodsosbva@naver.com
-
+  <img src="./assets/hero-banner.svg" width="100%" alt="Kwon Hyeonseong - Kubernetes & DevOps Engineer" />
 </div>
 
 <br/>
 
-> **Frontend에서 Infrastructure로 확장한 이유**  
-> 화면과 API를 만들던 실무에서 출발해, 서비스가 실제로 배포되고 장애가 발생하는 컨테이너 런타임·레지스트리·GitOps 파이프라인까지 직접 추적하고 복구하며 인프라 영역으로 확장했습니다.  
-> *"당장 동작하게 만드는 선에서 멈추지 않고, 원인을 끝까지 추적해 재현 가능한 문서와 자동화로 남깁니다."*
+> ### 🧭 Why Infrastructure & DevOps
+> **우연히 맡은 인프라 업무에서, 깊이가 곧 협업의 힘이 되는 재미를 찾았습니다.**
+>
+> 프론트엔드 개발자로 일하던 중 우연히 인프라 업무를 맡게 되었고, 직접 문제를 파고들어 해결하는 과정이 흥미로워 **리더에게 인프라 업무를 계속 맡고 싶다고 먼저 요청**했습니다.  
+> 프론트엔드에서는 기술을 깊게 파고들어도 협업 과정에서는 그 이상을 원하거나 필요로 하지 않는 경우가 많았던 반면, 인프라는 **깊게 팔수록 팀의 배포 안정성과 장애 대응, 협업 효율에 직접적인 도움이 된다**는 점이 가장 큰 매력으로 다가왔습니다.  
+> 스스로 역량을 끌어올리는 재미가 팀의 성과로 이어지는 경험을 하며 *"이 영역에서 진짜 제대로 잘해보고 싶다"*는 확신이 생겼고, 현재 Kubernetes·GitOps 중심의 인프라 엔지니어로 전문성을 확장하고 있습니다.
 
 <br/>
 
-## 🛠️ Operations & Troubleshooting Cases
+<div align="center">
+  <img src="./assets/ops-dashboard.svg" width="100%" alt="Operations & Troubleshooting Dashboard" />
+</div>
 
-### 1. 폐쇄망 Kubernetes 이미지 패치
-- **상황**: 외부망이 차단된 폐쇄망 클러스터에 `pipeline-api`, `react-app` 신규 이미지 반영 필요
-- **조치**: SFTP로 tar 반입 → `nerdctl` 로드 및 원본 Harbor 태그 확인 → Nexus Push(`:50000`)와 Pod Pull(`:55000`) 경로를 분리해 등록 → `kubectl set image` 롤링 업데이트
-- **검증 및 개선**: 변경 전 Deployment YAML 백업, `kubectl rollout status`·이미지 태그·Pod 로그 정상 확인 → 수동 패치의 GitOps Drift 리스크 해소를 위해 digest 고정 및 자동화 CLI로 고도화 진행 중
-
-### 2. GitOps 배포 복구 (현장 장애 조치)
-- **상황**: Argo CD 동기화 중단 및 신규 Pod `ImagePullBackOff (401 Unauthorized)` 발생
-- **조치**: Argo CD–GitLab 저장소 인증 갱신 → `kubectl describe`·`imagePullSecrets` 점검으로 실패 범위를 워커 노드로 특정 → `/etc/containerd/config.toml` Harbor 인증 갱신 및 `containerd` 재시작
-- **검증 및 개선**: `dev`/`stg` 환경 신규 Pod 이미지 Pull 및 GitOps 배포 정상화 → 노드 평문 인증·재시작 리스크 해소를 위한 `imagePullSecrets` 기반 구조 개선안 정리 중
-
-### 3. 보안 패치 대응 설계 (변경안 설계)
-- **상황**: Java와 NGINX 보안 점검 요청이 함께 들어왔으나 실제 변경 대상이 Jenkins·SonarQube(플랫폼 JVM), Java 애플리케이션(기반 이미지), React 서비스(Node 빌드/NGINX 서비스 단계) 등 여러 실행 위치에 분산되어 있어 한 설정만 수정하면 누락 대상이 발생할 수 있었음
-- **조치**: 실행 단위로 변경 위치를 세 갈래로 분류 — Jenkins·SonarQube JVM 옵션은 Helm 값으로 관리하고 에이전트는 JVM 옵션·환경변수 확인 후 재연결 점검 순서를 정리, Java 앱은 Jib 기반 이미지 점검·재빌드, React 서비스는 Node 빌드 이미지와 NGINX 서비스 이미지를 별도 대상으로 변경안 구성
-- **검증 및 개선**: 설정 변경과 실제 프로세스 반영을 분리해 Jenkins → SonarQube 순 롤아웃·로그인·빌드 동작 및 Java 프로세스 옵션 조회, 이미지 태그 대조·새 컨테이너 적용 확인 절차 설계 완료 (전체 배포 완료가 아닌 설계 범위이며, Jenkins JVM 옵션 적용 과정은 별도 기록)
+<details>
+<summary><strong>🔍 운영·트러블슈팅 사례 상세 보기 (클릭하여 펼치기)</strong></summary>
 
 <br/>
 
-## 🧩 Core Tech Stack
+- **Case 01 · 폐쇄망 Kubernetes 이미지 패치 (`SFTP`, `nerdctl`, `Nexus`, `kubectl`)**  
+  외부망이 차단된 환경에서 `pipeline-api`, `react-app` 신규 이미지를 반영하기 위해 SFTP로 tar를 반입하고, `nerdctl`로 로드·원본 Harbor 태그를 확인한 뒤 작업 노드 Push 포트(`:50000`)와 Pod Pull 포트(`:55000`)를 분리해 Nexus에 등록했습니다. 변경 전 Deployment YAML을 백업한 뒤 `kubectl set image` 롤링 업데이트를 수행하고, `rollout status`·이미지 태그·Pod 로그까지 검증했습니다.
+- **Case 02 · GitOps 배포 복구 (`Argo CD`, `GitLab`, `Harbor`, `containerd`)**  
+  GitLab 비밀번호 변경 미반영으로 중단된 Argo CD 저장소 연결을 복구한 뒤, 이어서 발생한 신규 Pod `ImagePullBackOff (401 Unauthorized)`를 `kubectl describe`와 `imagePullSecrets` 점검으로 워커 노드 인증 단계로 좁혔습니다. `/etc/containerd/config.toml`의 Harbor 인증 정보를 갱신하고 `containerd`를 재시작해 `dev`/`stg` 배포를 정상화했습니다.
+- **Case 03 · 보안 패치 대응 설계 (`Helm`, `Jenkins`, `SonarQube`, `Jib`, `NGINX`)**  
+  Java·NGINX 보안 점검 요청의 변경 대상이 플랫폼 JVM(Jenkins·SonarQube), Java 앱, React 서비스(Node 빌드·NGINX 서빙)로 분산되어 누락 위험이 있었습니다. 실행 단위를 3갈래로 분류하고 Helm JVM 옵션 관리, Jib 기반 이미지 재빌드, Node/NGINX 이미지 분리 및 단계별 롤아웃·옵션 조회 검증 절차를 설계했습니다.
 
-<table>
-  <tr>
-    <th align="left" width="220">Category</th>
-    <th align="left">Technologies</th>
-  </tr>
-  <tr>
-    <td><strong>☸️ Container & Orchestration</strong></td>
-    <td><code>Kubernetes</code> <code>Docker</code> <code>containerd</code> <code>nerdctl</code></td>
-  </tr>
-  <tr>
-    <td><strong>🔁 GitOps & Registry</strong></td>
-    <td><code>Argo CD</code> <code>GitLab</code> <code>GitHub Actions</code> <code>Harbor</code> <code>Nexus</code></td>
-  </tr>
-  <tr>
-    <td><strong>🐧 OS & Operations</strong></td>
-    <td><code>Linux</code> <code>Shell</code> <code>SFTP</code> <code>Pod & Network Troubleshooting</code></td>
-  </tr>
-  <tr>
-    <td><strong>💻 Scripting & Application</strong></td>
-    <td><code>Python</code> <code>FastAPI</code> <code>TypeScript</code> <code>React / Next.js</code> <code>Node.js</code></td>
-  </tr>
-</table>
+</details>
 
 <br/>
 
-## 🏆 Certifications
-
-| 자격증 | 취득일 | 발급기관 |
-| :--- | :---: | :--- |
-| **CKA (Certified Kubernetes Administrator)** | `2026.01` | The Linux Foundation |
-| **SQLD** | `2025.04` | 한국데이터산업진흥원 |
-| **리눅스마스터 2급** | `2023.06` | 한국정보통신진흥협회 |
-| **정보처리기사** | `2021.08` | 한국산업인력공단 |
+<div align="center">
+  <img src="./assets/stack-matrix.svg" width="100%" alt="Core Tech Stack Matrix" />
+</div>
 
 <br/>
 
 ## 🚀 Active Infrastructure Lab
 
-- **`k8s-ops-automation`** — 폐쇄망 이미지 패치 자동화 CLI (`sha256` 검증 · digest 스냅샷 롤백 · `--dry-run`) 및 운영 포스트모템 정리 중
+- **`k8s-ops-automation`** (`goodsosbva/k8s-ops-automation`) — 폐쇄망 Kubernetes 이미지 패치 자동화 CLI (`sha256` 검증 · digest 스냅샷 롤백 · `--dry-run` · JSON 감사 로그) 및 기존 사례의 선언적 운영 개선 포스트모템
